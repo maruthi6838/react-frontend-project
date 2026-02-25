@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState, lazy, Suspense } from "react";
+import Counter from "./Componant/testing/Counter";
+
+
+const Navbar = lazy(() => import("./Componant/layout/Navbar"));
+const Hero = lazy(() => import("./Componant/pages/Hero"));
+const Footer = lazy(() => import("./Componant/layout/Footer"));
+const Products = lazy(() => import("./Componant/ui/Products"));
+const ProductDetails = lazy(() => import("./Componant/ui/ProductDetails"));
+const Home = lazy(() => import('./Componant/pages/Home'));
+
 
 function App() {
+  const [search, setSearch] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Suspense fallback={<h2>Loading...</h2>}>
+      <Navbar search={search} setSearch={setSearch} />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Hero />
+              <Home />
+              <Products search={search} />
+            </>
+          }
+        />
+        <Route path="/product/:id" element={<ProductDetails />} />
+      </Routes>
+
+      <Footer />
+      <Counter/>
+    </Suspense>
   );
 }
+
 
 export default App;
