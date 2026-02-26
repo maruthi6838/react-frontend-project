@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -77,6 +78,41 @@ const ProductDetails = () => {
 
       </div>
 
+=======
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
+
+const ProductDetails = () => {
+
+  const [products, setProducts] = useState([]);
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("ProductDetails Mounted");
+    axios.get("https://fakestoreapi.com/products")
+      .then((res) => {
+        // console.log("API success:",res.data);
+        setProducts(res.data);
+      })
+      .catch((err) => {
+        // console.log("API Error:", err);
+      });
+  }, []);
+
+  const product = products.find(p => p.id === Number(id));
+
+  if (!product) return <h2>Loading...</h2>;
+
+  return (
+    <div>
+      <button onClick={() => navigate("/")}>Back</button>
+
+      <h2>{product.title}</h2>
+      <img src={product.image} width="200" />
+      <p>₹{product.price}</p>
+>>>>>>> 8dad94f (thurseday)
     </div>
   );
 };
