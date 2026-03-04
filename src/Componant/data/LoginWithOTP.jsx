@@ -34,7 +34,7 @@ const LoginWithOTP = () => {
     };
 
     return (
-        <div>
+        <div className="w-[400px] mx-auto mt-20 p-5 border rounded-md shadow-lg text-center space-y-5 ">
             <h2>Login with OTP</h2>
 
             {step === 1 && (

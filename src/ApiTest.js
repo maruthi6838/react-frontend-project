@@ -7,7 +7,9 @@ function ApiTest  ()  {
 
     useEffect(()=>{
         fetch("https://jsonplaceholder.typicode.com/posts")
-        .then()
+        .then(response => response.json())
+        .then(data => setData(data))
+        .catch(error => setError(error.message))
     })
 
   return (

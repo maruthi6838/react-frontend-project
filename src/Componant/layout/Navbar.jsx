@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom';
 import logo from '../../Assests/freshcart-logo.svg'
 import { LiaFlagUsaSolid } from "react-icons/lia";
 import { FaChevronDown } from "react-icons/fa";
@@ -46,13 +47,15 @@ function Navbar({ search, setSearch, totalItems = 0 }) {
             <div className='text-gray-600  ml-0.5 '>Location</div>
           </div>
         </div>
-       
-       
+
+
         <div className='flex flex-row items-center'>
 
           <CiHeart size={22} className='ml-4 hover:text-red-600' />
 
-          <CgProfile size={22} className='ml-4 hover:text-blue-600' />
+          <Link to="/login">
+            <CgProfile size={22} className='ml-4 hover:text-blue-600 cursor-pointer' />
+          </Link>
 
           <div className="relative ml-4 cursor-pointer">
             <MdOutlineLocalGroceryStore size={26} />
